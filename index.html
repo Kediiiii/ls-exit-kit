@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LS Exit Kit: leave Lemon Squeezy before March 31, 2027 without losing subscribers</title>
-<meta name="description" content="Back up your whole Lemon Squeezy store, find every checkout link, and see which subscribers must re-purchase. Read-only, runs locally, no dependencies.">
+<title>LS Exit Kit: back up your Lemon Squeezy store before March 31, 2027</title>
+<meta name="description" content="Back up your Lemon Squeezy store, scan the files and URLs you point it at for checkout links, and see which subscribers need a resubscribe email. Read-only, runs locally, no dependencies. Tested against mock LS API data, not yet a live store.">
 <style>
 :root{--ink:#1b1b1f;--mut:#5b5b66;--acc:#7c3aed;--bg:#fffdf5;--card:#fff}
 *{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -14,15 +14,16 @@ code,pre{background:#111;color:#e7e7e7;border-radius:8px}pre{padding:14px;overfl
 #count{font-weight:700}
 </style></head><body><main>
 <span class="badge">Lemon Squeezy stops processing in <span id="count">…</span></span>
-<h1>Leave Lemon Squeezy without losing a single subscriber.</h1>
-<p>Lemon Squeezy shuts down on <b>March 31, 2027</b>. The official migration only works in ~37 countries and <b>doesn't move file delivery, license keys or PayPal subscriptions</b>. LS Exit Kit backs up everything, finds every link you have to replace, and tells you exactly which customers need an email.</p>
+<h1>Back up your Lemon Squeezy store and see who needs a resubscribe email.</h1>
+<p>Lemon Squeezy shuts down on <b>March 31, 2027</b>. The official migration only works in ~37 countries and <b>doesn't move file delivery, license keys or PayPal subscriptions</b>. LS Exit Kit backs up your store, scans the files and URLs you point it at for Lemon Squeezy links, and splits subscriptions into PayPal vs card so you know who needs a resubscribe email.</p>
 <a class="cta" href="https://buy.polar.sh/polar_cl_uPLWZ1AvgoRt1CAJz5cuHQqQCJItaWk9kfusX0wPle7">Get the kit: $19 launch price</a>
 <p class="mut">One Python file. Read-only. Your API key never touches disk. Runs on your machine.</p>
-<h2>What it does in 15 minutes</h2>
+<p class="mut">Tested against mock Lemon Squeezy API data and sample fixtures, not yet against a live store.</p>
+<h2>What it does</h2>
 <div class="grid">
 <div class="card"><b>1 · Full backup</b><br>18 resource types (customers, orders, subscriptions, license keys, discounts, webhooks and more) to JSON and CSV. Your data is gone after March 31.</div>
-<div class="card"><b>2 · Subscriber triage</b><br>Card-migratable, must re-purchase (PayPal), failing payments, trials, grace period, plus <b>MRR at risk</b>.</div>
-<div class="card"><b>3 · Link audit</b><br>Scans your site, repo, email exports and sitemap for checkout links, lemon.js, portal links, SDK calls, webhook secrets. Reported by file and line.</div>
+<div class="card"><b>2 · Subscriber triage</b><br>Card-migratable, must re-purchase (PayPal), failing payments, trials, grace period, plus <b>estimated MRR at risk</b>.</div>
+<div class="card"><b>3 · Link audit</b><br>Scans the site, repo, email exports and sitemap you point it at for checkout links, lemon.js, portal links, SDK calls, webhook secrets. Reported by file and line.</div>
 <div class="card"><b>4 · Customer notices</b><br>Personalized mail-merge CSV per segment. Nothing is sent: you stay in control.</div>
 </div>
 <h2>Sample output (demo data)</h2>
@@ -37,18 +38,19 @@ Found 11 Lemon Squeezy references -> link-audit.csv
 <h2>Who it's for</h2>
 <table><tr><th>You are…</th><th>Why the kit helps</th></tr>
 <tr><td>Outside Stripe MP countries (e.g. Türkiye, India, Pakistan, Nigeria, Brazil…)</td><td>No official migration for you: you need your own backup and subscriber list</td></tr>
-<tr><td>Selling downloads or license keys</td><td>Stripe MP doesn't host files or keys: the backup has every key and instance</td></tr>
-<tr><td>Have PayPal subscribers</td><td>They can't migrate; the kit lists them and drafts the re-subscribe email</td></tr>
-<tr><td>Have links everywhere</td><td>There are no automatic redirects; the audit finds them</td></tr></table>
+<tr><td>Selling downloads or license keys</td><td>Stripe MP doesn't host files or keys: the backup includes the license keys and instances the API returns</td></tr>
+<tr><td>Have PayPal subscribers</td><td>They can't migrate; the kit lists those subscriptions and writes a mail-merge CSV (it sends nothing)</td></tr>
+<tr><td>Have links in your site or repo</td><td>There are no automatic redirects; the audit reports matches in the files, site, and sitemap you point it at</td></tr></table>
 <h2 id="buy">Includes</h2>
 <ul><li><code>lsexit.py</code> CLI (backup · triage · audit-links · emails · demo) plus tests</li>
 <li>Week-by-week migration playbook to March 31</li><li>Provider matrix: Stripe MP vs Polar vs Paddle vs Dodo vs Gumroad, with sources</li><li>One-page cutover checklist</li><li>Free updates until April 30, 2027</li></ul>
 <p><a class="cta" href="https://buy.polar.sh/polar_cl_uPLWZ1AvgoRt1CAJz5cuHQqQCJItaWk9kfusX0wPle7">Buy LS Exit Kit: $19</a></p>
 <div class="grid">
-<div class="card"><b>Bundle: LS Exit Kit + Polar n8n Automation Pack · $28</b><br>Leave Lemon Squeezy with your data, then run your new Polar store with 5 ready n8n workflows: sale alerts, license-key emails, refund/dispute alerts, churn log, weekly digest. Save $6.<br><a href="https://buy.polar.sh/polar_cl_tjQuCtTis6OY7a6R56kg2p5zXWtNGwBLtwmow1AqNzC">Get the bundle →</a></div>
+<div class="card"><b>Bundle: LS Exit Kit + Polar n8n Automation Pack · $28</b><br>Leave Lemon Squeezy with your data, then run your new Polar store with 5 ready n8n workflows: sale alerts, license-key emails, refund/dispute alerts, churn log, weekly digest. Save $6 vs buying both separately.<br><a href="https://buy.polar.sh/polar_cl_tjQuCtTis6OY7a6R56kg2p5zXWtNGwBLtwmow1AqNzC">Get the bundle →</a></div>
 <div class="card"><b>Polar Seller Automation Pack (n8n) · $15</b><br>Already on Polar? Import-ready n8n workflows, built-in nodes only, signature-verified webhooks, no secrets in the files.<br><a href="https://buy.polar.sh/polar_cl_WVJLzVIfnq9lElwT4zDYKsNiTOFszyqpTS9Yo3HT3fe">Get the n8n pack →</a></div>
 </div>
 <p class="mut">Secure checkout by Polar (Merchant of Record). Instant zip download after purchase.</p>
+<p class="mut">LS Exit Kit is tested against mock Lemon Squeezy API data and sample fixtures, not yet a live store. The n8n pack is validated with schema and unit tests plus a local n8n run against mock servers, not a live Polar store.</p>
 <p class="mut">7-day refund if it doesn't run on your store. Not affiliated with Lemon Squeezy, Stripe, Polar, Paddle or Dodo. Not legal or tax advice.</p>
 </main>
 <script>
