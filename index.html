@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LS Exit Kit: leave Lemon Squeezy before March 31, 2027 without losing subscribers</title>
+<meta name="description" content="Back up your whole Lemon Squeezy store, find every checkout link, and see which subscribers must re-purchase. Read-only, runs locally, no dependencies.">
+<style>
+:root{--ink:#1b1b1f;--mut:#5b5b66;--acc:#7c3aed;--bg:#fffdf5;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}h1{font-size:2.3rem;line-height:1.15;margin:.2em 0}
+.badge{display:inline-block;background:#fde68a;padding:4px 10px;border-radius:99px;font-weight:600;font-size:.85rem}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:14px 22px;border-radius:10px;text-decoration:none;font-weight:700;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--card);border:1px solid #eee;border-radius:12px;padding:16px}
+code,pre{background:#111;color:#e7e7e7;border-radius:8px}pre{padding:14px;overflow:auto;font-size:.85rem}code{padding:2px 6px}
+.mut{color:var(--mut)}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
+#count{font-weight:700}
+</style></head><body><main>
+<span class="badge">Lemon Squeezy stops processing in <span id="count">…</span></span>
+<h1>Leave Lemon Squeezy without losing a single subscriber.</h1>
+<p>Lemon Squeezy shuts down on <b>March 31, 2027</b>. The official migration only works in ~37 countries and <b>doesn't move file delivery, license keys or PayPal subscriptions</b>. LS Exit Kit backs up everything, finds every link you have to replace, and tells you exactly which customers need an email.</p>
+<a class="cta" href="#buy">Get the kit: $19 launch price</a>
+<p class="mut">One Python file. Read-only. Your API key never touches disk. Runs on your machine.</p>
+<h2>What it does in 15 minutes</h2>
+<div class="grid">
+<div class="card"><b>1 · Full backup</b><br>18 resource types (customers, orders, subscriptions, license keys, discounts, webhooks and more) to JSON and CSV. Your data is gone after March 31.</div>
+<div class="card"><b>2 · Subscriber triage</b><br>Card-migratable, must re-purchase (PayPal), failing payments, trials, grace period, plus <b>MRR at risk</b>.</div>
+<div class="card"><b>3 · Link audit</b><br>Scans your site, repo, email exports and sitemap for checkout links, lemon.js, portal links, SDK calls, webhook secrets. Reported by file and line.</div>
+<div class="card"><b>4 · Customer notices</b><br>Personalized mail-merge CSV per segment. Nothing is sent: you stay in control.</div>
+</div>
+<h2>Sample output (demo data)</h2>
+<pre>| Segment            | Count | Est. MRR | Action
+| card_migratable    | 2     | 48.00    | eligible for card migration
+| must_repurchase    | 2     | 22.00    | PayPal: customer must re-subscribe
+| fix_payment_first  | 1     | 10.00    | failing card: ask to update first
+MRR at risk: $32.00
+
+Found 11 Lemon Squeezy references -> link-audit.csv
+  checkout_link 2 · lemon_js_or_sdk 3 · webhook_or_env 2 · customer_portal 1 · api_call 1 ...</pre>
+<h2>Who it's for</h2>
+<table><tr><th>You are…</th><th>Why the kit helps</th></tr>
+<tr><td>Outside Stripe MP countries (e.g. Türkiye, India, Pakistan, Nigeria, Brazil…)</td><td>No official migration for you: you need your own backup and subscriber list</td></tr>
+<tr><td>Selling downloads or license keys</td><td>Stripe MP doesn't host files or keys: the backup has every key and instance</td></tr>
+<tr><td>Have PayPal subscribers</td><td>They can't migrate; the kit lists them and drafts the re-subscribe email</td></tr>
+<tr><td>Have links everywhere</td><td>There are no automatic redirects; the audit finds them</td></tr></table>
+<h2 id="buy">Includes</h2>
+<ul><li><code>lsexit.py</code> CLI (backup · triage · audit-links · emails · demo) plus tests</li>
+<li>Week-by-week migration playbook to March 31</li><li>Provider matrix: Stripe MP vs Polar vs Paddle vs Dodo vs Gumroad, with sources</li><li>One-page cutover checklist</li><li>Free updates until April 30, 2027</li></ul>
+<p><a class="cta" href="#" aria-disabled="true">Checkout link: coming soon</a></p>
+<p class="mut">7-day refund if it doesn't run on your store. Not affiliated with Lemon Squeezy, Stripe, Polar, Paddle or Dodo. Not legal or tax advice.</p>
+</main>
+<script>
+const end=new Date("2027-03-31T00:00:00Z");function t(){const d=Math.max(0,Math.ceil((end-new Date())/864e5));document.getElementById("count").textContent=d+" days";}t();setInterval(t,36e5);
+</script></body></html>
